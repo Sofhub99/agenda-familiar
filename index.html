@@ -109,8 +109,11 @@ dialog h3{margin:0 0 4px;font-size:24px;font-weight:900}
   <p class="status" id="status">Cargando…</p>
   <div id="setup" hidden>
     <h2>Tu agenda familiar</h2>
-    <p>Si alguien de tu familia ya la ha creado, abre el enlace que te ha pasado por WhatsApp. Si eres la primera persona, crea la agenda aquí.</p>
-    <div class="acts" style="justify-content:flex-start"><button class="btn" id="create">Crear la agenda de mi familia</button></div>
+    <p><b>¿Te han pasado un enlace?</b> Pégalo aquí para entrar en la agenda de tu familia:</p>
+    <form class="quick" id="joinform"><input id="joinin" placeholder="https://…?f=…" aria-label="Enlace de la agenda" autocomplete="off"><button class="btn">Entrar</button></form>
+    <p class="meta" id="joinerr"></p>
+    <p style="margin-top:28px"><b>¿Eres la primera persona?</b> Crea la agenda solo una vez y luego pasa el enlace al resto desde la pestaña Familia.</p>
+    <div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="create">Crear una agenda nueva</button></div>
   </div>
 
   <section id="v-cal">
@@ -147,6 +150,7 @@ dialog h3{margin:0 0 4px;font-size:24px;font-weight:900}
     <h2>Invitar a la familia</h2>
     <p class="meta">Pasa este enlace a tu familia. Cualquiera que lo tenga puede ver y cambiar la agenda, así que compártelo solo con ellos.</p>
     <input id="invite" readonly aria-label="Enlace de la agenda">
+    <p class="meta">Código de vuestra agenda: <b id="famcode"></b>. Si a alguien le sale otro código, está en una agenda distinta: que abra de nuevo tu enlace.</p>
     <div class="acts" style="justify-content:flex-start">
       <button class="btn" id="copy">Copiar enlace</button>
       <a class="btn ghost" id="wa" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Enviar por WhatsApp</a>
@@ -411,7 +415,7 @@ function famCode(){
 function showInvite(code){
   const url=location.origin+location.pathname+'?f='+code;
   if(!location.search.includes(code))history.replaceState(null,'',url);
-  $('invite').value=url;
+  $('invite').value=url;$('famcode').textContent=code.slice(0,6);
   $('wa').href='https://wa.me/?text='+encodeURIComponent('Nuestra agenda familiar: '+url);
   $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('copy').textContent='¡Copiado!'}catch(e){$('invite').select()}};
 }
@@ -442,6 +446,10 @@ const code=famCode();
 if(code)connect(code);
 else{
   status('');$('setup').hidden=false;document.querySelector('nav').hidden=true;$('me').hidden=true;$('fab').hidden=true;$('v-cal').hidden=true;
+  $('joinform').addEventListener('submit',e=>{
+    e.preventDefault();const m=$('joinin').value.match(/[?&]f=([A-Za-z0-9]{12,40})/);
+    if(m)location.href=location.pathname+'?f='+m[1];else $('joinerr').textContent='Ese enlace no tiene el código de la agenda. Copia el enlace entero que te pasaron.';
+  });
   $('create').onclick=()=>{
     const a=new Uint8Array(20);crypto.getRandomValues(a);
     const c=[...a].map(b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('');
