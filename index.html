@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agenda familiar</title>
-<meta name="theme-color" content="#e8553a">
+<meta name="theme-color" content="#5b9bd5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,8 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fff8f0,#1c1512);--card:light-dark(#ffffff,#2a201b);--ink:light-dark(#2b1d16,#f6ece4);--mute:light-dark(#7a675b,#b9a798);
---line:light-dark(#efe1d3,#3d2f27);--main:#e8553a;--main-ink:#fff;--sun:#ffc23d;--soft:light-dark(#ffe9dc,#3a2620)}
+--bg:light-dark(#f6f8fc,#141a22);--card:light-dark(#ffffff,#1f2732);--ink:light-dark(#1f2a37,#eef2f7);--mute:light-dark(#66758a,#9fb0c4);
+--line:light-dark(#e1e8f2,#2c3746);--main:#4f8fcf;--main-ink:#fff;--sun:#ffc23d;--soft:light-dark(#e6effa,#25344a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -25,7 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-header{background:var(--main);color:var(--main-ink);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+header{background:linear-gradient(135deg,#5b9bd5,#7cc3c9);border-bottom:6px solid transparent;border-image:linear-gradient(90deg,#f2a900,#e84393,#5b9bd5,#17a2b8,#8bc34a) 1;color:var(--main-ink);padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
 .top{max-width:900px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.05;margin:0;font-weight:900;flex:1}
 #me{background:rgba(255,255,255,.18);border:0;border-radius:999px;padding:8px 14px;min-height:44px;color:#fff;font-weight:700}
@@ -67,7 +67,7 @@ h2{font-size:22px;margin:22px 0 10px;font-weight:900}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;min-height:40px;font-weight:700;font-size:15px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:var(--main);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-weight:900;font-size:17px;box-shadow:0 6px 18px rgba(232,85,58,.45)}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));background:var(--main);color:#fff;border:0;border-radius:999px;padding:16px 22px;font-weight:900;font-size:17px;box-shadow:0 6px 18px rgba(79,143,207,.45)}
 .quick{display:flex;gap:8px;margin-bottom:12px}
 .quick input{flex:1}
 input,select,textarea{width:100%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
@@ -80,7 +80,7 @@ label{display:block;font-weight:800;font-size:14px;margin:10px 0 4px}
 .who label{margin:0;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:999px;padding:6px 12px;min-height:40px}
 .who input{width:auto;min-height:0}
 dialog{border:0;border-radius:20px;padding:0;width:min(520px,calc(100vw - 24px));background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgba(30,15,10,.5)}
+dialog::backdrop{background:rgba(15,25,40,.5)}
 dialog form{padding:18px}
 dialog h3{margin:0 0 4px;font-size:24px;font-weight:900}
 .acts{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
@@ -218,7 +218,7 @@ const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const today=()=>ymd(new Date());
 const fmt=s=>parse(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
-const COLORS=['#e8553a','#2f80ed','#f2a900','#9b51e0','#17a2b8','#e84393','#6c5ce7','#8d6e63'];
+const COLORS=['#f2a900','#2f80ed','#f2a900','#9b51e0','#17a2b8','#e84393','#6c5ce7','#e8553a'];
 const KIND={evento:'Evento',viaje:'Viaje',cumple:'Cumpleaños',medico:'Médico'};
 const S={members:[],events:[],tasks:[],shop:[]};
 let db=null,readonly=false,view='cal',month=new Date(),selDay=null,tFilter='mine',editing=null,memColor=COLORS[0];
