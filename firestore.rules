@@ -5,7 +5,7 @@ service cloud.firestore {
     // No se permite listar todas las familias.
     match /familias/{familia}/{coleccion}/{doc} {
       allow read, write: if request.auth != null
-        && coleccion in ['members', 'events', 'tasks', 'shop']
+        && coleccion.matches('[a-z]{2,12}')
         && familia.size() >= 12;
     }
   }
