@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo quien tiene el enlace (con el código de la familia) puede leer y escribir.
+    // No se permite listar todas las familias.
+    match /familias/{familia}/{coleccion}/{doc} {
+      allow read, write: if request.auth != null
+        && coleccion in ['members', 'events', 'tasks', 'shop']
+        && familia.size() >= 12;
+    }
+  }
+}
