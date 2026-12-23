@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Agenda familiar</title>
-<meta name="theme-color" content="#5b9bd5">
+<meta name="theme-color" content="#0d1024">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f8fc,#141a22);--card:light-dark(#ffffff,#1f2732);--ink:light-dark(#1f2a37,#eef2f7);--mute:light-dark(#66758a,#9fb0c4);
@@ -37,7 +37,7 @@ main{max-width:900px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)
 .status{font-size:14px;color:var(--mute);margin:0 0 10px}
 .status:empty{display:none}
 .warn{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
-section[hidden],nav[hidden],#me[hidden]{display:none}
+section[hidden],.dock[hidden],#me[hidden]{display:none}
 h2{font-size:22px;margin:22px 0 10px;font-weight:900}
 .monthbar{display:flex;align-items:center;gap:8px}
 .monthbar h2{flex:1;margin:0}
@@ -90,21 +90,82 @@ dialog h3{margin:0 0 4px;font-size:24px;font-weight:900}
 .colors button[aria-pressed=true]{border-color:var(--ink)}
 .note{font-size:13px;color:var(--mute);margin-top:18px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Rediseño: cristal sobre aurora ---------- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#0d1024;--card:rgba(255,255,255,.08);--ink:#f4f6ff;--mute:rgba(235,238,255,.66);--line:rgba(255,255,255,.14);--soft:rgba(255,255,255,.10);--main:#ff7a6b;--grad:linear-gradient(135deg,#ff7a6b,#ffb457);--glass:blur(18px) saturate(160%)}
+body{font-family:'Plus Jakarta Sans',Nunito,system-ui,sans-serif;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(60% 45% at 15% 10%,rgba(124,92,255,.55),transparent 70%),radial-gradient(55% 40% at 90% 20%,rgba(255,122,107,.45),transparent 70%),radial-gradient(60% 45% at 70% 95%,rgba(45,212,191,.40),transparent 70%),radial-gradient(50% 40% at 10% 85%,rgba(255,180,87,.30),transparent 70%),#0d1024}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.aurora i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.35;will-change:transform}
+.aurora i:nth-child(1){background:radial-gradient(circle,#7c5cff 0,transparent 60%);left:-25vmax;top:-30vmax;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,#ff7a6b 0,transparent 60%);right:-30vmax;top:-10vmax;animation:drift 27s ease-in-out infinite alternate-reverse}
+.aurora i:nth-child(3){background:radial-gradient(circle,#2dd4bf 0,transparent 60%);left:10vmax;bottom:-40vmax;animation:drift 31s ease-in-out infinite alternate}
+.aurora i:nth-child(4){background:radial-gradient(circle,#ffb457 0,transparent 60%);right:-20vmax;bottom:-35vmax;animation:drift 25s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(12vmax,8vmax,0) scale(1.15)}}
+header{background:none;border:0;border-image:none;color:var(--ink);padding:max(22px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 4px max(18px,env(safe-area-inset-left))}
+.top{align-items:flex-end}
+.hello{flex:1}
+.hello p{margin:0;color:var(--mute);font-weight:600;font-size:15px}
+#hdate{letter-spacing:.01em}
+h1{font-size:clamp(32px,8vw,48px);letter-spacing:-.02em;margin:2px 0 4px;background:linear-gradient(90deg,#fff,#ffd9c9 60%,#ffb457);-webkit-background-clip:text;background-clip:text;color:transparent}
+#me{background:var(--card);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--line);color:var(--ink)}
+main{padding-bottom:170px}
+/* barra inferior tipo iOS */
+.dock{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px;border-radius:26px;background:rgba(20,22,48,.55);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--line);box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:visible}
+.dock button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:var(--mute);font-size:12px;font-weight:700;padding:8px 2px;border-radius:20px;opacity:1;min-height:54px;transition:color .3s}
+.dock button[aria-selected=true]{background:none;color:#fff}
+.dock button[aria-selected=true] svg{transform:translateY(-1px) scale(1.12)}
+.dock svg{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pill{position:absolute;z-index:0;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:var(--grad);box-shadow:0 6px 20px rgba(255,122,107,.45);transition:transform .45s cubic-bezier(.3,1.35,.5,1)}
+/* cristal en tarjetas y botones */
+.item,.day,.empty,.icon,.chip,input,select,textarea,.status.warn{background:var(--card);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid var(--line)}
+.item{border-radius:20px;border-left:4px solid var(--c,var(--line));transition:transform .2s}
+.item:active{transform:scale(.98)}
+.day{border-radius:14px;color:var(--ink)}
+.day.sel{border-color:#ffb457;box-shadow:0 0 0 2px rgba(255,180,87,.35)}
+.day.today .n{background:var(--grad)}
+.icon{color:var(--ink)}
+.chip{color:var(--ink)}
+.chip[aria-pressed=true]{background:#fff;color:#14162f;border-color:#fff}
+.btn{background:var(--grad);box-shadow:0 6px 18px rgba(255,122,107,.35)}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid var(--line);color:var(--ink);box-shadow:none;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
+.btn.del{background:none;box-shadow:none;color:#ff8a8a}
+.fab{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 84px);background:rgba(255,122,107,.75);-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass);border:1px solid rgba(255,255,255,.35);box-shadow:0 10px 30px rgba(255,122,107,.45)}
+dialog{background:rgba(24,26,56,.72);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--line);color:var(--ink);border-radius:26px}
+dialog[open]{animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+dialog::backdrop{background:rgba(5,6,20,.45)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.who label{background:rgba(255,255,255,.10);border:1px solid var(--line)}
+input::placeholder,textarea::placeholder{color:rgba(235,238,255,.45)}
+select option{color:#111}
+h2{letter-spacing:-.01em}
+/* transición entre pestañas */
+section.in-r{animation:inR .5s cubic-bezier(.2,.9,.25,1)}
+section.in-l{animation:inL .5s cubic-bezier(.2,.9,.25,1)}
+@keyframes inR{from{opacity:0;transform:translateX(60px) scale(.96) rotateY(-8deg)}}
+@keyframes inL{from{opacity:0;transform:translateX(-60px) scale(.96) rotateY(8deg)}}
+main{perspective:1200px}
+section .item{animation:rise .45s both cubic-bezier(.2,.9,.25,1)}
+section .item:nth-child(2){animation-delay:.04s}section .item:nth-child(3){animation-delay:.08s}section .item:nth-child(4){animation-delay:.12s}section .item:nth-child(n+5){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){.aurora i,section,section .item,dialog[open]{animation:none!important}.pill{transition:none}}
 </style>
 </head>
 <body>
 <header>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="top">
-    <h1>Agenda familiar</h1>
+    <div class="hello"><p id="hdate"></p><h1 id="hgreet">Agenda familiar</h1><p id="hsum"></p></div>
     <select id="me" aria-label="¿Quién eres?"><option value="">¿Quién eres?</option></select>
   </div>
-  <nav role="tablist">
-    <button role="tab" data-v="cal" aria-selected="true">Calendario</button>
-    <button role="tab" data-v="tasks" aria-selected="false">Tareas</button>
-    <button role="tab" data-v="shop" aria-selected="false">Compra</button>
-    <button role="tab" data-v="fam" aria-selected="false">Familia</button>
-  </nav>
 </header>
+<nav role="tablist" class="dock">
+  <span class="pill" aria-hidden="true"></span>
+  <button role="tab" data-v="cal" aria-selected="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Calendario</span></button>
+  <button role="tab" data-v="tasks" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h9"/></svg><span>Tareas</span></button>
+  <button role="tab" data-v="shop" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.5 11a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span>Compra</span></button>
+  <button role="tab" data-v="fam" aria-selected="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5M15 15.2c2.8-.4 5 1.2 5.8 4.8"/></svg><span>Familia</span></button>
+</nav>
 <main>
   <p class="status" id="status">Cargando…</p>
   <div id="setup" hidden>
@@ -244,8 +305,12 @@ async function del(coll,id){if(!db)return;try{await db.del(coll,id)}catch(e){onF
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 /* ---------- vistas ---------- */
+const ORDER=['cal','tasks','shop','fam'];
 function setView(v){
+  const dir=ORDER.indexOf(v)>=ORDER.indexOf(view)?'in-r':'in-l',changed=v!==view;
   view=v;
+  const pi=ORDER.indexOf(v);document.querySelector('.pill').style.transform='translateX('+(pi*100)+'%)';
+  if(changed){const sec=$('v-'+v);sec.classList.remove('in-r','in-l');void sec.offsetWidth;sec.classList.add(dir);try{navigator.vibrate?.(8)}catch(e){}}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
   ['cal','tasks','shop','fam'].forEach(k=>$('v-'+k).hidden=k!==v);
   const fab=$('fab');fab.hidden=v==='shop';
@@ -314,7 +379,14 @@ function renderFam(){
    :'<li class="empty">Empieza añadiendo a cada persona de la familia con su color.</li>';
 }
 
-function render(){renderMe();if(view==='cal')renderCal();else if(view==='tasks')renderTasks();else if(view==='shop')renderShop();else renderFam()}
+function renderHello(){
+  const d=new Date(),h=d.getHours();
+  {const x=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});$('hdate').textContent=x[0].toUpperCase()+x.slice(1)}
+  const n=mem(me)?.name;$('hgreet').textContent=(h<13?'Buenos días':h<20?'Buenas tardes':'Buenas noches')+(n?', '+n:'');
+  const t=today(),ev=evOn(t).length,tk=S.tasks.filter(k=>!k.done&&(!me||k.who===me)&&(!k.due||k.due<=t)).length;
+  $('hsum').textContent=(ev?ev+(ev>1?' planes hoy':' plan hoy'):'Hoy no hay planes')+' · '+(tk?tk+(tk>1?' tareas pendientes':' tarea pendiente'):'nada pendiente');
+}
+function render(){renderMe();renderHello();if(view==='cal')renderCal();else if(view==='tasks')renderTasks();else if(view==='shop')renderShop();else renderFam()}
 
 /* ---------- diálogos ---------- */
 function whoBoxes(sel){
@@ -374,7 +446,7 @@ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('di
 /* ---------- eventos ---------- */
 function setMe(v){me=v;try{localStorage.setItem('fam-me',v)}catch(e){}if(v)tFilter='mine';render()}
 $('me').onchange=e=>setMe(e.target.value);
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
+document.querySelector('.dock').onclick=e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)};
 $('prev').onclick=()=>{month.setMonth(month.getMonth()-1);selDay=null;renderCal()};
 $('next').onclick=()=>{month.setMonth(month.getMonth()+1);selDay=null;renderCal()};
 $('grid').onclick=e=>{const b=e.target.closest('[data-day]');if(!b)return;selDay=selDay===b.dataset.day?null:b.dataset.day;renderCal()};
@@ -445,7 +517,7 @@ async function connect(code){
 const code=famCode();
 if(code)connect(code);
 else{
-  status('');$('setup').hidden=false;document.querySelector('nav').hidden=true;$('me').hidden=true;$('fab').hidden=true;$('v-cal').hidden=true;
+  status('');$('setup').hidden=false;document.querySelector('.dock').hidden=true;$('me').hidden=true;$('fab').hidden=true;$('v-cal').hidden=true;
   $('joinform').addEventListener('submit',e=>{
     e.preventDefault();const m=$('joinin').value.match(/[?&]f=([A-Za-z0-9]{12,40})/);
     if(m)location.href=location.pathname+'?f='+m[1];else $('joinerr').textContent='Ese enlace no tiene el código de la agenda. Copia el enlace entero que te pasaron.';
