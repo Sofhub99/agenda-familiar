@@ -37,7 +37,7 @@ main{max-width:900px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)
 .status{font-size:14px;color:var(--mute);margin:0 0 10px}
 .status:empty{display:none}
 .warn{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
-section[hidden]{display:none}
+section[hidden],nav[hidden],#me[hidden]{display:none}
 h2{font-size:22px;margin:22px 0 10px;font-weight:900}
 .monthbar{display:flex;align-items:center;gap:8px}
 .monthbar h2{flex:1;margin:0}
@@ -108,7 +108,7 @@ dialog h3{margin:0 0 4px;font-size:24px;font-weight:900}
 <main>
   <p class="status" id="status">Cargando…</p>
   <div id="setup" hidden>
-    <h2>Bienvenida a la agenda familiar</h2>
+    <h2>Tu agenda familiar</h2>
     <p>Si alguien de tu familia ya la ha creado, abre el enlace que te ha pasado por WhatsApp. Si eres la primera persona, crea la agenda aquí.</p>
     <div class="acts" style="justify-content:flex-start"><button class="btn" id="create">Crear la agenda de mi familia</button></div>
   </div>
@@ -441,7 +441,7 @@ async function connect(code){
 const code=famCode();
 if(code)connect(code);
 else{
-  status('');$('setup').hidden=false;document.querySelector('nav').hidden=true;$('fab').hidden=true;$('v-cal').hidden=true;
+  status('');$('setup').hidden=false;document.querySelector('nav').hidden=true;$('me').hidden=true;$('fab').hidden=true;$('v-cal').hidden=true;
   $('create').onclick=()=>{
     const a=new Uint8Array(20);crypto.getRandomValues(a);
     const c=[...a].map(b=>'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%56]).join('');
