@@ -190,6 +190,47 @@ h2{letter-spacing:-.01em}
 #lemo .chip{font-size:20px;padding:4px 10px}#lemo[hidden]{display:none}
 #offline{position:fixed;z-index:31;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:rgba(255,138,138,.85);color:#fff;font-weight:800;font-size:13px;-webkit-backdrop-filter:var(--glass);backdrop-filter:var(--glass)}
 #offline[hidden]{display:none}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tools .btn{font-size:14px;min-height:40px;padding:8px 14px}
+.coms{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:8px;max-height:220px;overflow:auto}
+.coms li{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--c,var(--line));border-radius:14px;padding:8px 12px}
+.coms li p{margin:2px 0 0}.coms small{color:var(--mute)}.coms .mini{min-height:32px;padding:0}
+.freel{margin-top:12px;max-height:50vh;overflow:auto}
+.fr.ok{border-left-color:#34d399;background:linear-gradient(90deg,rgba(52,211,153,.22),var(--card))}
+#sumtxt{font-size:15px;line-height:1.45}
+/* modo claro */
+:root[data-theme=light]{color-scheme:light;--bg:#eef1fb;--card:rgba(255,255,255,.55);--ink:#1b1f3a;--mute:rgba(27,31,58,.62);--line:rgba(255,255,255,.75);--soft:rgba(255,255,255,.6)}
+:root[data-theme=light] body::before{background:radial-gradient(60% 45% at 15% 10%,rgba(124,92,255,.35),transparent 70%),radial-gradient(55% 40% at 90% 20%,rgba(255,122,107,.32),transparent 70%),radial-gradient(60% 45% at 70% 95%,rgba(45,212,191,.30),transparent 70%),radial-gradient(50% 40% at 10% 85%,rgba(255,180,87,.28),transparent 70%),#eef1fb}
+:root[data-theme=light] .aurora i{opacity:.22}
+:root[data-theme=light] h1{background:linear-gradient(90deg,#1b1f3a,#6d4cff 60%,#ff7a6b)}
+:root[data-theme=light] h1{-webkit-background-clip:text;background-clip:text}
+:root[data-theme=light] .dock{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8)}
+:root[data-theme=light] .dock button[aria-selected=true]{color:#fff}
+:root[data-theme=light] dialog{background:rgba(255,255,255,.78)}
+:root[data-theme=light] #toast{background:rgba(255,255,255,.85)}
+:root[data-theme=light] .av b{background:#fff;color:#1b1f3a}
+:root[data-theme=light] .chip[aria-pressed=true],:root[data-theme=light] .seg button[aria-pressed=true]{background:#1b1f3a;color:#fff;border-color:#1b1f3a}
+:root[data-theme=light] .item,:root[data-theme=light] .day,:root[data-theme=light] .tile,:root[data-theme=light] .empty,:root[data-theme=light] .icon,:root[data-theme=light] .chip,:root[data-theme=light] .owe,:root[data-theme=light] dialog,:root[data-theme=light] .dock,:root[data-theme=light] #me,:root[data-theme=light] .wd{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -14px rgba(40,40,90,.35)}
+:root[data-theme=light] input::placeholder,:root[data-theme=light] textarea::placeholder{color:rgba(27,31,58,.45)}
+:root[data-theme=light] .btn.del{color:#d23c3c}
+:root[data-theme=light] .warnc{color:#b26a00}:root[data-theme=light] .badc{color:#d23c3c}
+@media (prefers-color-scheme:light){
+:root:not([data-theme=dark]){color-scheme:light;--bg:#eef1fb;--card:rgba(255,255,255,.55);--ink:#1b1f3a;--mute:rgba(27,31,58,.62);--line:rgba(255,255,255,.75);--soft:rgba(255,255,255,.6)}
+:root:not([data-theme=dark]) body::before{background:radial-gradient(60% 45% at 15% 10%,rgba(124,92,255,.35),transparent 70%),radial-gradient(55% 40% at 90% 20%,rgba(255,122,107,.32),transparent 70%),radial-gradient(60% 45% at 70% 95%,rgba(45,212,191,.30),transparent 70%),radial-gradient(50% 40% at 10% 85%,rgba(255,180,87,.28),transparent 70%),#eef1fb}
+:root:not([data-theme=dark]) .aurora i{opacity:.22}
+:root:not([data-theme=dark]) h1{background:linear-gradient(90deg,#1b1f3a,#6d4cff 60%,#ff7a6b)}
+:root:not([data-theme=dark]) h1{-webkit-background-clip:text;background-clip:text}
+:root:not([data-theme=dark]) .dock{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.8)}
+:root:not([data-theme=dark]) .dock button[aria-selected=true]{color:#fff}
+:root:not([data-theme=dark]) dialog{background:rgba(255,255,255,.78)}
+:root:not([data-theme=dark]) #toast{background:rgba(255,255,255,.85)}
+:root:not([data-theme=dark]) .av b{background:#fff;color:#1b1f3a}
+:root:not([data-theme=dark]) .chip[aria-pressed=true],:root:not([data-theme=dark]) .seg button[aria-pressed=true]{background:#1b1f3a;color:#fff;border-color:#1b1f3a}
+:root:not([data-theme=dark]) .item,:root:not([data-theme=dark]) .day,:root:not([data-theme=dark]) .tile,:root:not([data-theme=dark]) .empty,:root:not([data-theme=dark]) .icon,:root:not([data-theme=dark]) .chip,:root:not([data-theme=dark]) .owe,:root:not([data-theme=dark]) dialog,:root:not([data-theme=dark]) .dock,:root:not([data-theme=dark]) #me,:root:not([data-theme=dark]) .wd{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 30px -14px rgba(40,40,90,.35)}
+:root:not([data-theme=dark]) input::placeholder,:root:not([data-theme=dark]) textarea::placeholder{color:rgba(27,31,58,.45)}
+:root:not([data-theme=dark]) .btn.del{color:#d23c3c}
+:root:not([data-theme=dark]) .warnc{color:#b26a00}:root:not([data-theme=dark]) .badc{color:#d23c3c}
+}
 /* transición entre pestañas */
 section.in-r{animation:inR .5s cubic-bezier(.2,.9,.25,1)}
 section.in-l{animation:inL .5s cubic-bezier(.2,.9,.25,1)}
@@ -231,6 +272,7 @@ section .item:nth-child(2){animation-delay:.04s}section .item:nth-child(3){anima
 
   <section id="v-cal">
     <div class="seg" role="group" aria-label="Vista"><button id="modeM" aria-pressed="true">Mes</button><button id="modeW" aria-pressed="false">Semana</button></div>
+    <div class="tools"><button class="btn ghost" id="freeb">¿Cuándo estamos libres?</button><button class="btn ghost" id="sumb">Resumen por WhatsApp</button></div>
     <div class="monthbar">
       <button class="icon" id="prev" aria-label="Mes anterior">‹</button>
       <h2 id="mtitle"></h2>
@@ -284,6 +326,13 @@ section .item:nth-child(2){animation-delay:.04s}section .item:nth-child(3){anima
     <button class="mini back" data-back>‹ Más</button>
     <ul class="list" id="flist"></ul>
     <div class="acts"><button class="btn" id="addmem">Añadir persona</button></div>
+    <h2>Copia de seguridad</h2>
+    <p class="meta">Descarga todo lo apuntado en un archivo, por si acaso. Restaurar vuelve a meter lo del archivo sin borrar lo que ya hay.</p>
+    <div class="acts" style="justify-content:flex-start">
+      <button class="btn ghost" id="bkdown">Descargar copia</button>
+      <label class="btn ghost" style="display:inline-flex;align-items:center;margin:0;cursor:pointer">Restaurar copia<input type="file" id="bkup" accept="application/json,.json" hidden></label>
+    </div>
+    <p class="meta" id="bkmsg"></p>
     <h2>Invitar a la familia</h2>
     <p class="meta">Pasa este enlace a tu familia. Cualquiera que lo tenga puede ver y cambiar la agenda, así que compártelo solo con ellos.</p>
     <input id="invite" readonly aria-label="Enlace de la agenda">
@@ -317,6 +366,11 @@ section .item:nth-child(2){animation-delay:.04s}section .item:nth-child(3){anima
   </div>
   <label>Quién va</label><div class="who" id="evwho"></div>
   <label for="evnote">Notas</label><textarea id="evnote" rows="2" placeholder="Vuelo, hotel, qué llevar…"></textarea>
+  <div id="evcom" hidden>
+    <label>Comentarios</label>
+    <ul class="coms" id="comlist"></ul>
+    <div class="quick"><input id="comin" placeholder="Escribe un comentario…" autocomplete="off" aria-label="Comentario"><button type="button" class="btn" id="comsend">Enviar</button></div>
+  </div>
   <div class="acts">
     <button type="button" class="btn del" id="evdel">Borrar</button>
     <button type="button" class="btn ghost" id="evics">A mi calendario</button>
@@ -339,6 +393,25 @@ section .item:nth-child(2){animation-delay:.04s}section .item:nth-child(3){anima
     <button type="button" class="btn ghost" id="tkdeal">Repartir al azar</button>
     <button type="button" class="btn ghost" data-close>Cancelar</button>
     <button class="btn">Guardar</button>
+  </div>
+</form></dialog>
+
+<dialog id="dfree"><form method="dialog" id="ffree">
+  <h3>¿Cuándo estamos libres?</h3>
+  <p class="meta">Elige quién tiene que estar y mira los próximos 21 días. En verde, los días sin nada apuntado para esas personas.</p>
+  <div class="who" id="freewho"></div>
+  <ul class="list freel" id="freelist"></ul>
+  <div class="acts"><button type="button" class="btn ghost" data-close>Cerrar</button></div>
+</form></dialog>
+
+<dialog id="dsum"><form method="dialog" id="fsum">
+  <h3>Resumen de la semana</h3>
+  <p class="meta">Para mandarlo al grupo de la familia, o a quien casi no abre la app.</p>
+  <textarea id="sumtxt" rows="12" readonly aria-label="Resumen"></textarea>
+  <div class="acts">
+    <button type="button" class="btn ghost" data-close>Cerrar</button>
+    <button type="button" class="btn ghost" id="sumcopy">Copiar</button>
+    <a class="btn" id="sumwa" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Enviar por WhatsApp</a>
   </div>
 </form></dialog>
 
@@ -377,7 +450,7 @@ const today=()=>ymd(new Date());
 const fmt=s=>parse(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
 const COLORS=['#f2a900','#2f80ed','#f2a900','#9b51e0','#17a2b8','#e84393','#6c5ce7','#e8553a'];
 const KIND={evento:'Evento',viaje:'Viaje',cumple:'Cumpleaños',medico:'Médico'};
-const S={listas:[],listitems:[],members:[],events:[],tasks:[],shop:[],menu:[],gastos:[],cumples:[],tablon:[],coche:[],docs:[]};
+const S={comments:[],listas:[],listitems:[],members:[],events:[],tasks:[],shop:[],menu:[],gastos:[],cumples:[],tablon:[],coche:[],docs:[]};
 let curList=null,calMode=(()=>{try{return localStorage.getItem('fam-cal')||'m'}catch(e){return 'm'}})(),wk='',mod='',genEdit=null,db=null,readonly=false,view='cal',month=new Date(),selDay=null,tFilter='mine',editing=null,memColor=COLORS[0];
 let me='';try{me=localStorage.getItem('fam-me')||''}catch(e){}
 month.setDate(1);
@@ -469,7 +542,7 @@ function renderDayList(){
   $('evlist').innerHTML=list.length?list.map(e=>{
     const w=(e.who||[]);
     const when=fmt(e.start)+(e.end&&e.end!==e.start?' → '+fmt(e.end):'')+(e.time?' · '+e.time:'')+(e.rep?' · se repite':'');
-    return `<li class="item" style="--c:${esc(col(w[0]))}"><div class="body"><b>${esc(e.title)}</b><div class="meta"><span class="tag">${esc(KIND[e.kind]||'Evento')}</span>${esc(when)}${e.place?' · '+esc(e.place):''}</div><div class="meta">${w.length?esc(w.map(name).join(', ')):'Toda la familia'}</div>${e.note?`<div class="meta">${esc(e.note)}</div>`:''}</div>${e.id?`<button class="mini" data-edit-ev="${esc(e.id)}">Editar</button>`:''}</li>`}).join('')
+    return `<li class="item" style="--c:${esc(col(w[0]))}"><div class="body"><b>${esc(e.title)}</b><div class="meta"><span class="tag">${esc(KIND[e.kind]||'Evento')}</span>${esc(when)}${e.place?' · '+esc(e.place):''}</div><div class="meta">${w.length?esc(w.map(name).join(', ')):'Toda la familia'}</div>${e.note?`<div class="meta">${esc(e.note)}</div>`:''}${e.id&&ncom(e.id)?`<div class="meta">💬 ${ncom(e.id)} ${ncom(e.id)===1?'comentario':'comentarios'}</div>`:''}</div>${e.id?`<button class="mini" data-edit-ev="${esc(e.id)}">Editar</button>`:''}</li>`}).join('')
    :`<li class="empty">${selDay?'Nada este día. Pulsa “+ Evento” para añadir algo.':'No hay nada próximo. Pulsa “+ Evento” para apuntar el primer plan o viaje.'}</li>`;
 }
 
@@ -540,10 +613,10 @@ function whoBoxes(sel){
 function openEv(e){
   editing=e?e.id:null;
   $('devtitle').textContent=e?'Editar evento':'Nuevo evento';
-  $('evtitle').value=e?.title||'';$('evrep').value=e?.rep||'';$('evics').hidden=!e;$('evkind').value=e?.kind||'evento';
+  $('evcom').hidden=!e;$('comin').value='';$('evtitle').value=e?.title||'';$('evrep').value=e?.rep||'';$('evics').hidden=!e;$('evkind').value=e?.kind||'evento';
   $('evstart').value=e?.start||selDay||today();$('evend').value=e?.end||'';
   $('evtime').value=e?.time||'';$('evplace').value=e?.place||'';$('evnote').value=e?.note||'';
-  whoBoxes(e?.who||(me?[me]:[]));$('evdel').hidden=!e;$('dev').showModal();
+  whoBoxes(e?.who||(me?[me]:[]));renderComs();$('evdel').hidden=!e;$('dev').showModal();
 }
 $('fev').addEventListener('submit',ev=>{
   ev.preventDefault();
@@ -765,6 +838,63 @@ $('lback').onclick=()=>{if(curList){curList=null;renderLists()}else setView('mor
 $('lclear').onclick=()=>S.listitems.filter(i=>i.list===curList&&i.done).forEach(i=>del('listitems',i.id));
 $('ldel').onclick=()=>{if(!curList)return;S.listitems.filter(i=>i.list===curList).forEach(i=>del('listitems',i.id));del('listas',curList);curList=null;renderLists()};
 
+/* ---------- Comentarios ---------- */
+const ncom=id=>S.comments.filter(c=>c.ev===id).length;
+function renderComs(){
+  if(!editing){$('comlist').innerHTML='';return}
+  const cs=S.comments.filter(c=>c.ev===editing).sort((a,b)=>a.at-b.at);
+  $('comlist').innerHTML=cs.length?cs.map(c=>`<li style="--c:${esc(col(c.by))}"><b>${esc(name(c.by)==='Sin asignar'?'Alguien':name(c.by))}</b> <small>${esc(new Date(c.at).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</small><p>${esc(c.text)}</p>${c.by===me&&me?`<button type="button" class="mini" data-cdel="${esc(c.id)}">Borrar</button>`:''}</li>`).join(''):'<li class="meta">Aún no hay comentarios. ¿Quién lleva el postre? 🙂</li>';
+}
+function sendCom(){const v=$('comin').value.trim();if(!v||!editing)return;save('comments',newId(),{ev:editing,text:v,by:me||'',at:Date.now()});$('comin').value=''}
+$('comsend').onclick=sendCom;
+$('comin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendCom()}});
+$('comlist').onclick=e=>{const b=e.target.closest('[data-cdel]');if(b)del('comments',b.dataset.cdel)};
+/* ---------- ¿Cuándo estamos libres? ---------- */
+let freeSel=null;
+function renderFree(){
+  if(!freeSel)freeSel=S.members.map(m=>m.id);
+  $('freewho').innerHTML=S.members.map(m=>`<label><input type="checkbox" value="${esc(m.id)}"${freeSel.includes(m.id)?' checked':''}><span class="dot" style="background:${esc(m.color)}"></span>${esc(m.name)}</label>`).join('')||'<span class="meta">Añade primero a la familia.</span>';
+  const t=today();
+  $('freelist').innerHTML=[...Array(21)].map((_,i)=>{const d=addDays(t,i);
+    const busy=evOn(d).filter(e=>e.kind!=='cumple'||(e.who||[]).length).map(e=>({e,w:(e.who||[]).length?(e.who||[]).filter(x=>freeSel.includes(x)):freeSel})).filter(x=>x.w.length);
+    const free=!busy.length;
+    return `<li class="item fr${free?' ok':''}"><div class="body"><b>${esc(fmt(d))}</b><div class="meta">${free?'Libres todos 🎉':busy.map(x=>`${esc(x.e.time?x.e.time+' ':'')}${esc(x.e.title)} (${esc(x.w.map(name).join(', '))})`).join(' · ')}</div></div></li>`}).join('');
+}
+$('freeb').onclick=()=>{renderFree();$('dfree').showModal()};
+$('freewho').onchange=()=>{freeSel=[...$('freewho').querySelectorAll('input:checked')].map(i=>i.value);renderFree()};
+/* ---------- Resumen semanal ---------- */
+function weekText(){
+  const ws=weekStart(today()),days=[...Array(7)].map((_,i)=>addDays(ws,i)),a=parse(days[0]),b=parse(days[6]);
+  const L=[`📅 Semana del ${a.getDate()} al ${b.getDate()} de ${b.toLocaleDateString('es-ES',{month:'long'})}`,''];
+  days.forEach(d=>{const ev=evOn(d).filter(e=>e.start===d||d===days[0]).sort((x,y)=>(x.time||'').localeCompare(y.time||''));if(!ev.length)return;
+    const dl=parse(d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric'});L.push('*'+dl[0].toUpperCase()+dl.slice(1)+'*');
+    ev.forEach(e=>L.push(`• ${e.time?e.time+' ':''}${e.title}${(e.who||[]).length?' ('+e.who.map(name).join(', ')+')':''}`))});
+  if(L.length===2)L.push('Semana tranquila, sin planes apuntados.');
+  const pend=S.tasks.filter(k=>!k.done&&(!k.due||k.due<=days[6]));
+  if(pend.length){L.push('','✅ *Tareas pendientes*');S.members.forEach(m=>{const ts=pend.filter(k=>k.who===m.id);if(ts.length)L.push(`• ${m.name}: ${ts.map(k=>k.title).join(', ')}`)});const nob=pend.filter(k=>!mem(k.who));if(nob.length)L.push('• Sin asignar: '+nob.map(k=>k.title).join(', '))}
+  const sh=S.shop.filter(i=>!i.done);if(sh.length)L.push('','🛒 *Compra*: '+sh.map(i=>i.text).join(', '));
+  const nb=S.cumples.map(c=>[c,nextBday(c.date)]).filter(([,n])=>n<=days[6]&&n>=today());nb.forEach(([c,n])=>L.push('','🎂 Cumple de '+c.name+' el '+fmt(n)));
+  L.push('','Más en la agenda: '+location.origin+location.pathname+'?f='+(famCode()||''));
+  return L.join('\n');
+}
+$('sumb').onclick=()=>{const t=weekText();$('sumtxt').value=t;$('sumwa').href='https://wa.me/?text='+encodeURIComponent(t);$('sumcopy').textContent='Copiar';$('dsum').showModal()};
+$('sumcopy').onclick=async()=>{try{await navigator.clipboard.writeText($('sumtxt').value);$('sumcopy').textContent='¡Copiado!'}catch(e){$('sumtxt').select()}};
+/* ---------- Copia de seguridad ---------- */
+const BK=['members','events','tasks','shop','menu','gastos','cumples','tablon','coche','docs','listas','listitems','comments'];
+$('bkdown').onclick=()=>{
+  const data={app:'agenda-familiar',version:1,fecha:new Date().toISOString(),datos:Object.fromEntries(BK.map(c=>[c,S[c]]))};
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download='agenda-familiar-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();
+  $('bkmsg').textContent='Copia descargada.';
+};
+$('bkup').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{const j=JSON.parse(await f.text());if(j.app!=='agenda-familiar'||!j.datos)throw 0;let n=0;
+    for(const c of BK)for(const x of (j.datos[c]||[])){if(!x||!x.id)continue;const {id,...d}=x;await save(c,String(id),d);n++}
+    $('bkmsg').textContent='Restaurados '+n+' elementos.';
+  }catch(err){$('bkmsg').textContent='Ese archivo no es una copia de la agenda.'}
+  e.target.value='';
+};
+
 setView('cal');
 
 /* ---------- datos compartidos (Firebase) ---------- */
@@ -794,17 +924,17 @@ async function connect(code){
     const ref=(c,id)=>F.doc(fs,'familias',code,c,id);
     db={set:(c,id,d)=>F.setDoc(ref(c,id),d),del:(c,id)=>F.deleteDoc(ref(c,id))};
     let got=new Set();
-    for(const c of ['members','events','tasks','shop','menu','gastos','cumples','tablon','coche','docs','listas','listitems']){
+    for(const c of ['members','events','tasks','shop','menu','gastos','cumples','tablon','coche','docs','listas','listitems','comments']){
       F.onSnapshot(F.collection(fs,'familias',code,c),{includeMetadataChanges:false},snap=>{
         S[c]=snap.docs.map(d=>({id:d.id,...d.data()}));
         if(c==='members')S.members.sort((a,b)=>(a.at||0)-(b.at||0));
-        got.add(c);if(got.size>=12){clearTimeout(timer);status('')}
-        if(!document.querySelector('dialog[open]'))render();
+        got.add(c);if(got.size>=13){clearTimeout(timer);status('')}
+        if(!document.querySelector('dialog[open]'))render();else if(c==='comments'&&$('dev').open)renderComs();
       },err=>{clearTimeout(timer);console.error(err);status('No se puede acceder a los datos. Comprueba el enlace o la conexión.',true)});
     }
   }catch(e){clearTimeout(timer);console.error(e);status('No se ha podido conectar con la base de datos.',true)}
 }
-const APPV='6';
+const APPV='7';
 async function checkUpdate(){
   try{const t=await (await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'})).text();
     const m=t.match(/APPV='([^']+)'/);
